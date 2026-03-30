@@ -2,6 +2,8 @@
 
 Premium landing page for Restez.ai, positioned as a professional video automation infrastructure platform.
 
+Restez.ai turns fragmented production tools into one adaptive system. Connect research, sourcing, transcription, vision filtering, templates, and pro editing software into a pipeline built for editors, media houses, and animation teams.
+
 ## Includes
 - Premium React + Vite landing page
 - Embedded Phase 1 demo video
