@@ -1,4 +1,6 @@
 export default function App() {
+  const demoVideoSrc = `${import.meta.env.BASE_URL}demo-phase1.mp4`
+
   const pillars = [
     {
       title: 'Cloud Orchestration',
@@ -156,7 +158,7 @@ export default function App() {
           </div>
           <div className="demo-card">
             <video controls playsInline preload="metadata" className="demo-video">
-              <source src="/demo-phase1.mp4" type="video/mp4" />
+              <source src={demoVideoSrc} type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           </div>
