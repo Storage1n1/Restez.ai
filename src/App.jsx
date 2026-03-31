@@ -1,5 +1,9 @@
+import { useState } from 'react'
+
 export default function App() {
   const demoVideoSrc = `${import.meta.env.BASE_URL}demo-phase1.mp4`
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitState, setSubmitState] = useState({ type: '', message: '' })
 
   const pillars = [
     {
@@ -111,6 +115,45 @@ export default function App() {
     },
   ]
 
+  async function handleEarlyAccessSubmit(event) {
+    event.preventDefault()
+
+    const form = event.currentTarget
+    const formData = new FormData(form)
+
+    setIsSubmitting(true)
+    setSubmitState({ type: '', message: '' })
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/saksham44Swami@gmail.com', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      })
+
+      const data = await response.json()
+
+      if (!response.ok || data.success === false) {
+        throw new Error(data.message || 'Submission failed')
+      }
+
+      form.reset()
+      setSubmitState({
+        type: 'success',
+        message: 'Request received. We will reach out by email after reviewing your workflow.',
+      })
+    } catch (error) {
+      setSubmitState({
+        type: 'error',
+        message: 'Submission failed. Please try again in a moment or email saksham44Swami@gmail.com directly.',
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
   return (
     <div className="page-shell">
       <div className="orb orb-1" />
@@ -147,7 +190,7 @@ export default function App() {
                 editing workflows.
               </p>
               <div className="cta-row">
-                <a href="#pricing" className="btn btn-primary">Get Early Access</a>
+                <a href="#early-access" className="btn btn-primary">Get Early Access</a>
                 <a href="#demo" className="btn btn-secondary">Watch live demo</a>
               </div>
               <div className="chip-row">
@@ -297,6 +340,63 @@ export default function App() {
           </div>
         </section>
 
+        <section id="early-access" className="section">
+          <div className="lead-wrap">
+            <div className="section-copy">
+              <div className="section-kicker">Early access</div>
+              <h2>Request a pipeline setup review</h2>
+              <p>
+                Tell us who you are, what kind of content you produce, and where your production bottlenecks are. Your request
+                will be emailed directly for follow-up.
+              </p>
+            </div>
+            <form className="lead-form" onSubmit={handleEarlyAccessSubmit}>
+              <input type="hidden" name="_subject" value="Restez Early Access Request" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="text" name="_honey" className="honey-field" tabIndex="-1" autoComplete="off" />
+
+              <label className="field">
+                <span>Name</span>
+                <input type="text" name="name" placeholder="Your full name" required />
+              </label>
+
+              <label className="field">
+                <span>Email</span>
+                <input type="email" name="email" placeholder="you@company.com" required />
+              </label>
+
+              <label className="field">
+                <span>Company</span>
+                <input type="text" name="company" placeholder="Agency or studio name" required />
+              </label>
+
+              <label className="field">
+                <span>Monthly video volume</span>
+                <input type="text" name="video_volume" placeholder="e.g. 40 client videos per month" required />
+              </label>
+
+              <label className="field field-full">
+                <span>Workflow pain point</span>
+                <textarea
+                  name="workflow_pain"
+                  rows="4"
+                  placeholder="What takes the most time right now: sourcing, verification, timeline prep, templates, revisions, or delivery?"
+                  required
+                />
+              </label>
+
+              <button type="submit" className="btn btn-primary submit-btn" disabled={isSubmitting}>
+                {isSubmitting ? 'Sending...' : 'Get Early Access'}
+              </button>
+
+              {submitState.message ? (
+                <p className={`form-status form-status-${submitState.type}`}>{submitState.message}</p>
+              ) : null}
+            </form>
+          </div>
+        </section>
+
         <section id="pricing" className="section">
           <div className="section-copy narrow">
             <div className="section-kicker">Business model</div>
@@ -342,7 +442,7 @@ export default function App() {
                 manual production steps from your team.
               </p>
             </div>
-            <a href="#pricing" className="btn btn-primary">Get Early Access</a>
+            <a href="#early-access" className="btn btn-primary">Get Early Access</a>
           </div>
         </section>
       </main>
